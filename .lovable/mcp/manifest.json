@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "sdk_version": "0.25.0",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "emtiaz-academy-mcp",
+      "version": "0.1.0",
+      "title": "امتياز أكاديمي MCP"
+    },
+    "tools": [
+      {
+        "name": "list_stages_and_grades",
+        "title": "List stages and grades",
+        "description": "List the educational stages and grades offered by the academy, plus the weekly days and class time slots.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_courses",
+        "title": "List courses",
+        "description": "List the subjects/courses taught at Emtiaz Academy (امتياز أكاديمي) with a short Arabic description of each.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_schedule",
+        "title": "Get class schedule",
+        "description": "Get the weekly class schedule (Saturday–Thursday, 4 PM–9 PM Cairo time) for a stage and grade. Tracks: free (المجموعات المجانية), subscription_5 (اشتراك 5 طلاب), subscription_10 (اشتراك 10 طلاب).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "stage": {
+              "type": "string",
+              "description": "المرحلة: الابتدائية | الإعدادية | الثانوية"
+            },
+            "grade": {
+              "type": "string",
+              "description": "الصف، مثل: الصف الأول"
+            },
+            "track": {
+              "type": "string",
+              "description": "free | subscription_5 | subscription_10"
+            }
+          },
+          "required": [
+            "stage",
+            "grade",
+            "track"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_contact_info",
+        "title": "Get contact info",
+        "description": "Get public contact details for Emtiaz Academy: phone, WhatsApp link, email, manager name and phone, and working hours.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
