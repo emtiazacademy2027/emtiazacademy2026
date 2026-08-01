@@ -75,7 +75,7 @@ const ScheduleTable = ({
               const subject = grid[day]?.[ti] || null;
               const teacher = subject ? findTeacher(teachers, stage, grade, subject) : undefined;
               const live = showLive && subject ? isLiveNow(day, ti, now) : false;
-              const canJoin = Boolean(live && teacher?.zoomUrl);
+              const canJoin = Boolean(live && teacher?.status === "active" && /^https:\/\/(?:[a-z0-9-]+\.)?zoom\.us\//i.test(teacher.zoomUrl));
               return (
                 <td key={ti} className="p-2 border border-border text-center align-top">
                   {subject && (

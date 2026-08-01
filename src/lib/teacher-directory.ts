@@ -1,6 +1,6 @@
 export type Teacher = {
   name: string;
-  subject: string;
+  subject: string | string[];
   grades: string[];
   zoomUrl: string;
   status: "active" | "inactive";
@@ -23,8 +23,12 @@ const normalize = (value: string) => value
 
 const subjectFamily = (subject: string) => {
   const value = normalize(subject);
+  if (/(french|فرنس)/.test(value) || value === "f") return "french";
+  if (/(ازهر)/.test(value)) return "azhar";
   if (/(english|انجليز)/.test(value)) return "english";
   if (/(math|رياض|حساب|ماث)/.test(value)) return "math";
+  if (/(كيمياء|chemistry)/.test(value)) return "chemistry";
+  if (/(احياء|biology)/.test(value)) return "biology";
   if (/(science|علوم)/.test(value)) return "science";
   if (/(عرب)/.test(value)) return "arabic";
   if (/(دراس|تاريخ|جغرافي)/.test(value)) return "social";
@@ -44,9 +48,8 @@ export const findTeacher = (teachers: Teacher[], stage: string, grade: string, s
   const wantedSubject = subjectFamily(subject);
 
   return teachers.find((teacher) =>
-    teacher.status === "active" &&
-    /^https:\/\/(?:[a-z0-9-]+\.)?zoom\.us\//i.test(teacher.zoomUrl) &&
     teacher.grades.some((teacherGrade) => normalize(teacherGrade) === wantedGrade) &&
-    subjectFamily(teacher.subject) === wantedSubject,
+    (Array.isArray(teacher.subject) ? teacher.subject : [teacher.subject])
+      .some((teacherSubject) => subjectFamily(teacherSubject) === wantedSubject),
   );
 };
