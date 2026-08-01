@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Video, Download } from "lucide-react";
 import html2canvas from "html2canvas";
@@ -17,29 +17,24 @@ import {
   NOTE_SUB_10_PREP,
   NOTE_FREE,
   BOOKING_PHONES,
-  ZOOM_LINK,
   type ScheduleData,
 } from "@/data/academy";
+import { findTeacher, type Teacher } from "@/lib/teacher-directory";
 
-const isLiveNow = (day: string, timeIndex: number) => {
-  const now = new Date();
+const LESSON_DURATION_MINUTES = 40;
 
-  const cairoHour = Number(
-    new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      hour12: false,
-      timeZone: "Africa/Cairo",
-    }).format(now),
-  );
-
-  const cairoWeekday = new Intl.DateTimeFormat("ar-EG", {
-    weekday: "long",
-    timeZone: "Africa/Cairo",
-  }).format(now);
-
-  const scheduleHour = timeIndex + 16; // 4 PM = 16:00, 9 PM = 21:00
-
-  return cairoWeekday === day && cairoHour === scheduleHour;
+const isLiveNow = (day: string, timeIndex: number, now: Date) => {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    weekday: "long", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Cairo",
+  }).formatToParts(now);
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value;
+  const weekdayMap: Record<string, string> = {
+    Saturday: "السبت", Sunday: "الأحد", Monday: "الاثنين", Tuesday: "الثلاثاء",
+    Wednesday: "الأربعاء", Thursday: "الخميس",
+  };
+  const minutesNow = Number(part("hour")) * 60 + Number(part("minute"));
+  const startsAt = (timeIndex + 16) * 60;
+  return weekdayMap[part("weekday") || ""] === day && minutesNow >= startsAt && minutesNow < startsAt + LESSON_DURATION_MINUTES;
 };
 
 type Grid = Record<string, Record<number, string>>;
@@ -49,9 +44,17 @@ const hasData = (grid: Grid) => Object.values(grid || {}).some((row) => Object.k
 const ScheduleTable = ({
   grid,
   showLive,
+  stage,
+  grade,
+  teachers,
+  now,
 }: {
   grid: Grid;
   showLive: boolean;
+  stage: string;
+  grade: string;
+  teachers: Teacher[];
+  now: Date;
 }) => (
   <div className="overflow-x-auto">
     <table className="w-full min-w-[700px] border-collapse">
@@ -69,7 +72,9 @@ const ScheduleTable = ({
             <td className="p-3 text-sm font-bold text-foreground bg-card/80 border border-border text-center whitespace-nowrap">{day}</td>
             {times.map((_, ti) => {
               const subject = grid[day]?.[ti] || null;
-              const live = showLive && subject ? isLiveNow(day, ti) : false;
+              const teacher = subject ? findTeacher(teachers, stage, grade, subject) : undefined;
+              const live = showLive && subject ? isLiveNow(day, ti, now) : false;
+              const canJoin = Boolean(live && teacher?.zoomUrl);
               return (
                 <td key={ti} className="p-2 border border-border text-center align-top">
                   {subject && (
@@ -83,16 +88,23 @@ const ScheduleTable = ({
                       <div className={live ? "text-white font-bold" : "text-foreground"}>{subject}</div>
                       {showLive && (
                         <>
-                          <span className="text-[10px]">{live ? "🟢" : "🔴"}</span>
-                          {live && (
+                          <div className="mt-1 text-[10px] text-muted-foreground">
+                            {teacher ? `المعلم: ${teacher.name}` : "سيتم تحديد المعلم قريباً"}
+                          </div>
+                          <span className="text-[10px]">{canJoin ? "🟢" : "🔴"}</span>
+                          {canJoin ? (
                             <a
-                              href={ZOOM_LINK}
+                              href={teacher.zoomUrl}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="mt-1 block mx-auto text-[10px] px-2 py-0.5 rounded gold-gradient text-accent-foreground font-bold"
                             >
                               <Video className="h-3 w-3 inline ml-1" />انضم
                             </a>
+                          ) : (
+                            <button type="button" disabled className="mt-1 mx-auto text-[10px] px-2 py-0.5 rounded bg-muted text-muted-foreground cursor-not-allowed">
+                              <Video className="h-3 w-3 inline ml-1" />انضم
+                            </button>
                           )}
                         </>
                       )}
@@ -112,7 +124,31 @@ const ScheduleSection = () => {
   const [activeTab, setActiveTab] = useState<"free" | "subscription">("free");
   const [stage, setStage] = useState<string>("");
   const [grade, setGrade] = useState<string>("");
+  const [teachers, setTeachers] = useState<Teacher[]>([]);
+  const [now, setNow] = useState(() => new Date());
   const tableRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadTeachers = async () => {
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}teachers.json?updated=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error("Teacher data could not be loaded");
+        const data: unknown = await response.json();
+        if (active && Array.isArray(data)) setTeachers(data as Teacher[]);
+      } catch {
+        if (active) setTeachers([]);
+      }
+    };
+    loadTeachers();
+    const refreshId = window.setInterval(loadTeachers, 5 * 60 * 1000);
+    return () => { active = false; window.clearInterval(refreshId); };
+  }, []);
+
+  useEffect(() => {
+    const clockId = window.setInterval(() => setNow(new Date()), 30 * 1000);
+    return () => window.clearInterval(clockId);
+  }, []);
 
   const handleDownload = useCallback(async () => {
     if (!tableRef.current) return;
@@ -216,7 +252,7 @@ const ScheduleSection = () => {
                         <span className="inline-block px-3 py-1 rounded-full text-xs font-bold gold-gradient text-accent-foreground">مجاني</span>
                         <span className="text-sm text-white/70">🟢 البث مباشر الآن &nbsp; 🔴 غير متاح حاليًا</span>
                       </div>
-                      <ScheduleTable grid={freeGrid} showLive />
+                      <ScheduleTable grid={freeGrid} showLive stage={stage} grade={grade} teachers={teachers} now={now} />
                       <p className="mt-3 text-center text-xs text-white/70">{NOTE_FREE}</p>
                       <p className="mt-1 text-center text-xs text-white/70">
                         للاستعلام عن الاشتراك المدفوع: <span dir="ltr">{BOOKING_PHONES.join(" - ")}</span>
@@ -231,7 +267,7 @@ const ScheduleSection = () => {
                               مجموعة 5 طلاب
                             </span>
                           </div>
-                          <ScheduleTable grid={grid5} showLive={false} />
+                          <ScheduleTable grid={grid5} showLive={false} stage={stage} grade={grade} teachers={teachers} now={now} />
                           <p className="mt-3 text-center text-xs text-white/70">{NOTE_SUB_5}</p>
                         </div>
                       )}
@@ -243,7 +279,7 @@ const ScheduleSection = () => {
                               مجموعة 10 طلاب
                             </span>
                           </div>
-                          <ScheduleTable grid={grid10} showLive={false} />
+                          <ScheduleTable grid={grid10} showLive={false} stage={stage} grade={grade} teachers={teachers} now={now} />
                           <p className="mt-3 text-center text-xs text-white/70">
                             {isPrep ? NOTE_SUB_10_PREP : NOTE_SUB_10_PRIMARY}
                           </p>
