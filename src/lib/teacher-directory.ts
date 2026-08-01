@@ -26,7 +26,8 @@ const subjectFamily = (subject: string) => {
   if (/(french|فرنس)/.test(value) || value === "f") return "french";
   if (/(ازهر)/.test(value)) return "azhar";
   if (/(english|انجليز)/.test(value)) return "english";
-  if (/(math|رياض|حساب|ماث)/.test(value)) return "math";
+  if (/math/.test(value)) return "math-languages";
+  if (/(رياض|حساب|ماث)/.test(value)) return "math-arabic";
   if (/(كيمياء|chemistry)/.test(value)) return "chemistry";
   if (/(احياء|biology)/.test(value)) return "biology";
   if (/(science|علوم)/.test(value)) return "science";
