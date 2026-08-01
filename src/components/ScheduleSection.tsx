@@ -17,6 +17,7 @@ import {
   NOTE_SUB_10_PREP,
   NOTE_FREE,
   BOOKING_PHONES,
+  contactInfo,
   type ScheduleData,
 } from "@/data/academy";
 import { findTeacher, type Teacher } from "@/lib/teacher-directory";
@@ -303,7 +304,9 @@ const ScheduleSection = () => {
                   </button>
                   {activeTab === "subscription" && (
                     <a
-                      href="#subscription"
+                      href={contactInfo.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="bg-card border border-border text-foreground px-6 py-3 rounded-xl font-bold hover:border-accent/50 transition-all"
                     >
                       اشترك الآن
