@@ -1,15 +1,3 @@
-import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { MessageCircle, Send, Users, CheckCircle, Facebook } from "lucide-react";
-
-const stages = ["الروضة", "الابتدائية", "الإعدادية", "الثانوية"];
-const gradesByStage: Record<string, string[]> = {
-  الروضة: ["الروضة"],
-  الابتدائية: ["الصف الأول", "الصف الثاني", "الصف الثالث", "الصف الرابع", "الصف الخامس", "الصف السادس"],
-  الإعدادية: ["الصف الأول", "الصف الثاني", "الصف الثالث"],
-  الثانوية: ["الصف الأول", "الصف الثاني", "الصف الثالث"],
-};
-
 const groupsByStageAndGrade: Record<string, Record<string, Array<{ name: string; type: "whatsapp" | "facebook" | "telegram"; url: string; students: number }>>> = {
   الروضة: {
     الروضة: [
@@ -20,10 +8,20 @@ const groupsByStageAndGrade: Record<string, Record<string, Array<{ name: string;
       { name: "جروب فيسبوك الروضة", type: "facebook", url: "https://www.facebook.com/share/Y9TUvoErcG9nDbYR/?mibextid=A7sQZp", students: 450 },
       { name: "صفحة فيسبوك", type: "facebook", url: "https://www.facebook.com/share/1Ap3ygGjnS/", students: 800 },
       { name: "قناة تليجرام", type: "telegram", url: "https://t.me/mratefkatameshgrade4", students: 700 },
-      { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3", students: 500 },
+      { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3c", students: 500 },
     ],
   },
   الابتدائية: {
+    "الصف الأول": [
+      { name: "جروب واتساب 1", type: "whatsapp", url: "https://chat.whatsapp.com/FJLQw9osTvcCS6u7emQPT8?s=cl&p=a&ilr=0&amv=3", students: 120 },
+      { name: "جروب واتساب 2", type: "whatsapp", url: "https://chat.whatsapp.com/L98OUe9A2XrCn7B1dgg3LV?s=cl&p=a&ilr=0&amv=3", students: 120 },
+      { name: "جروب واتس ٱب الماميز", type: "whatsapp", url: "https://chat.whatsapp.com/GhOl7zTGAqXIRCHq0rteZg?s=cl&p=a&ilr=4", students: 140 },
+      { name: "جروب تليجرام الأول الابتدائي", type: "telegram", url: "https://t.me/emtiazg1", students: 220 },
+      { name: "جروب فيسبوك الأول الابتدائي", type: "facebook", url: "https://www.facebook.com/share/g/1C9YqnsC1g/", students: 450 },
+      { name: "صفحة فيسبوك", type: "facebook", url: "https://www.facebook.com/share/1Ap3ygGjnS/", students: 800 },
+      { name: "قناة تليجرام", type: "telegram", url: "https://t.me/mratefkatameshgrade4", students: 700 },
+      { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3c", students: 500 },
+    ],
     "الصف الثاني": [
       { name: "جروب واتساب 1", type: "whatsapp", url: "https://chat.whatsapp.com/JIekb0ATTP401Ab2txaamB", students: 120 },
       { name: "جروب واتساب 2", type: "whatsapp", url: "https://chat.whatsapp.com/KPBVzisMeqVExLYnqOAcvK", students: 120 },
@@ -100,96 +98,141 @@ const groupsByStageAndGrade: Record<string, Record<string, Array<{ name: string;
       { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3c", students: 500 },
     ],
   },
+  الإعدادية: {
+    "الصف الأول": [
+      { name: "جروب واتساب 1", type: "whatsapp", url: "https://chat.whatsapp.com/Jdq5HVmUm6692XD28NNH28", students: 120 },
+      { name: "جروب واتساب 2", type: "whatsapp", url: "https://chat.whatsapp.com/LIn37qN7ePu83ddflzd6zQ", students: 120 },
+      { name: "جروب واتساب 3", type: "whatsapp", url: "https://chat.whatsapp.com/IsDKHUL02utHPTC7oN68vw", students: 120 },
+      { name: "جروب واتساب 4", type: "whatsapp", url: "https://chat.whatsapp.com/K9uWxhrqHchJ6KNCn8AYTT", students: 120 },
+      { name: "جروب واتساب 5", type: "whatsapp", url: "https://chat.whatsapp.com/CjphO82plwtKbHPCp3mtm1", students: 120 },
+      { name: "جروب واتساب 6", type: "whatsapp", url: "https://chat.whatsapp.com/B6m8WrxoTuD14pA1OHre2s", students: 120 },
+      { name: "جروب واتساب 7", type: "whatsapp", url: "https://chat.whatsapp.com/FTGEFQOlFz67UHNLwKCqg5", students: 120 },
+      { name: "جروب واتساب 8", type: "whatsapp", url: "https://chat.whatsapp.com/JuXhcPOGUA16d0iaXg8ZuF", students: 120 },
+      { name: "جروب واتساب 9", type: "whatsapp", url: "https://chat.whatsapp.com/GvkqitiCxlZKwZhcI4uwN3", students: 120 },
+      { name: "جروب واتساب 10", type: "whatsapp", url: "https://chat.whatsapp.com/Jo8U2WoG0221luWleXcS5j?mode=ems_copy_t", students: 120 },
+      { name: "جروب واتساب 11", type: "whatsapp", url: "https://chat.whatsapp.com/I564lr75R44IdhiBYeqOr8?mode=ems_copy_t", students: 120 },
+      { name: "ماميز الخامس والسادس واتساب", type: "whatsapp", url: "https://chat.whatsapp.com/INJ9L7RXBRm9pNGvi31APb", students: 140 },
+      { name: "جروب تليجرام الأول الإعدادي", type: "telegram", url: "https://t.me/emtiazg6", students: 220 },
+      { name: "جروب فيسبوك الأول الإعدادي", type: "facebook", url: "https://www.facebook.com/share/gkeJf4ALfqsZAdir/?mibextid=A7sQZp", students: 450 },
+      { name: "صفحة فيسبوك", type: "facebook", url: "https://www.facebook.com/share/1Ap3ygGjnS/", students: 800 },
+      { name: "قناة تليجرام", type: "telegram", url: "https://t.me/mratefkatameshgrade4", students: 700 },
+      { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3c", students: 500 },
+    ],
+    "الصف الثاني": [
+      { name: "جروب واتساب 1", type: "whatsapp", url: "https://chat.whatsapp.com/HmuJiVsSvPXEjCAM3gxMCQ", students: 120 },
+      { name: "جروب واتساب 2", type: "whatsapp", url: "https://chat.whatsapp.com/FWUhB0UaVkh7hWSi16Bc4u", students: 120 },
+      { name: "جروب واتساب 3", type: "whatsapp", url: "https://chat.whatsapp.com/Ehi4k9Bcd6pLbzPMA044bw", students: 120 },
+      { name: "جروب واتساب 4", type: "whatsapp", url: "https://chat.whatsapp.com/D2YN7itIGa8HdwAegQ2gkz", students: 120 },
+      { name: "جروب واتساب 5", type: "whatsapp", url: "https://chat.whatsapp.com/FAJzatzclKX1GZwe1PWcJr", students: 120 },
+      { name: "جروب واتساب 6", type: "whatsapp", url: "https://chat.whatsapp.com/GkDNWYylOwHEZpVxXWxPFW", students: 120 },
+      { name: "جروب واتساب 7", type: "whatsapp", url: "https://chat.whatsapp.com/LOPUv3GUBux9U6ZCyQHEuM", students: 120 },
+      { name: "جروب واتساب 8", type: "whatsapp", url: "https://chat.whatsapp.com/EIrz6Ij4rZq0SEJ1NeSlMS", students: 120 },
+      { name: "جروب واتساب 9", type: "whatsapp", url: "https://chat.whatsapp.com/GTDPHbF2gL909jxaXQvBiQ", students: 120 },
+      { name: "جروب واتساب 10", type: "whatsapp", url: "https://chat.whatsapp.com/HQFeXyrnuroDO3bJ1bcxHL", students: 120 },
+      { name: "جروب واتساب 11", type: "whatsapp", url: "https://chat.whatsapp.com/I5SFvlaT2Wb61OCE5H9uS9", students: 120 },
+      { name: "جروب واتساب 12", type: "whatsapp", url: "https://chat.whatsapp.com/HSCJ2tsH3Ub9sHnyh8Kk80", students: 120 },
+      { name: "جروب واتساب 13", type: "whatsapp", url: "https://chat.whatsapp.com/C4ni6Lg958i6Xq1BWNnt30", students: 120 },
+      { name: "جروب واتساب 14", type: "whatsapp", url: "https://chat.whatsapp.com/FCV2uheWS284yn8vrRkcCy", students: 120 },
+      { name: "جروب واتساب 15", type: "whatsapp", url: "https://chat.whatsapp.com/L4QNTbTJMWhIAC8aUZOI0f", students: 120 },
+      { name: "جروب واتساب 16", type: "whatsapp", url: "https://chat.whatsapp.com/LIKbjbmvssx3zXrBghFpvs", students: 120 },
+      { name: "جروب واتساب 17", type: "whatsapp", url: "https://chat.whatsapp.com/EajCaLfHrhQAdbPH1MywYi", students: 120 },
+      { name: "جروب واتساب 18", type: "whatsapp", url: "https://chat.whatsapp.com/EdEglP6TJwH0T5zXhK2yaJ", students: 120 },
+      { name: "جروب واتساب 19", type: "whatsapp", url: "https://chat.whatsapp.com/CVI7KUuUkKa0EMSGFz2aWT?mode=ems_copy_t", students: 120 },
+      { name: "جروب واتساب 20", type: "whatsapp", url: "https://chat.whatsapp.com/JnxVtQRdFRx3Hj68TeiBVJ?mode=ems_copy_t", students: 120 },
+      { name: "جروب واتساب 21", type: "whatsapp", url: "https://chat.whatsapp.com/LXk8Ns7o3EkLJ8xJ4baQCT?mode=ems_copy_t", students: 120 },
+      { name: "جروب واتساب 22", type: "whatsapp", url: "https://chat.whatsapp.com/CqTnknPe9Is4kd23oANwxl?mode=ems_copy_t", students: 120 },
+      { name: "أولياء الأمور إعدادي واتساب", type: "whatsapp", url: "https://chat.whatsapp.com/JMRWpw7lBDCDYtkznE6rtL", students: 140 },
+      { name: "جروب تليجرام الثاني الإعدادي", type: "telegram", url: "https://t.me/emtiazprep1", students: 220 },
+      { name: "جروب فيسبوك الثاني الإعدادي", type: "facebook", url: "https://www.facebook.com/share/e4vNPsAFb4yrtR1X/?mibextid=A7sQZp", students: 450 },
+      { name: "صفحة فيسبوك", type: "facebook", url: "https://www.facebook.com/share/1Ap3ygGjnS/", students: 800 },
+      { name: "قناة تليجرام", type: "telegram", url: "https://t.me/mratefkatameshgrade4", students: 700 },
+      { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3c", students: 500 },
+    ],
+    "الصف الثالث": [
+      { name: "جروب واتساب 1", type: "whatsapp", url: "https://chat.whatsapp.com/GXjyJqtJXmC7DYyNLNykoc", students: 120 },
+      { name: "جروب واتساب 2", type: "whatsapp", url: "https://chat.whatsapp.com/DR9ETNlcyhp6Pdt2JuKib1", students: 120 },
+      { name: "جروب واتساب 3", type: "whatsapp", url: "https://chat.whatsapp.com/IweOhj3TlCw2pllTPfcp7I", students: 120 },
+      { name: "جروب واتساب 4", type: "whatsapp", url: "https://chat.whatsapp.com/IvFD2uJcbEoBONjZ40g6vF", students: 120 },
+      { name: "جروب واتساب 5", type: "whatsapp", url: "https://chat.whatsapp.com/LXgMjdaJW5b6NIPILjTs8x", students: 120 },
+      { name: "جروب واتساب 6", type: "whatsapp", url: "https://chat.whatsapp.com/I4fawwikeiODgHfSFLXwd0", students: 120 },
+      { name: "جروب واتساب 7", type: "whatsapp", url: "https://chat.whatsapp.com/EUJmq4mSl78GJsUHnQXLMS", students: 120 },
+      { name: "جروب واتساب 8", type: "whatsapp", url: "https://chat.whatsapp.com/Fqh9tAZGOPQBT4KXdv4d7B", students: 120 },
+      { name: "جروب واتساب 9", type: "whatsapp", url: "https://chat.whatsapp.com/EXNcsjdIJTb2Dtis7W3XdR", students: 120 },
+      { name: "جروب واتساب 10", type: "whatsapp", url: "https://chat.whatsapp.com/JmDPvdUGY2fBAK6YM9bbKp", students: 120 },
+      { name: "جروب واتساب 11", type: "whatsapp", url: "https://chat.whatsapp.com/ICc2RLBlJot8HbNiseBgLP", students: 120 },
+      { name: "جروب واتساب 12", type: "whatsapp", url: "https://chat.whatsapp.com/GcKoShw0gqX3JiN5jTbVsd?mode=ems_copy_t", students: 120 },
+      { name: "جروب واتساب 13", type: "whatsapp", url: "https://chat.whatsapp.com/D1rJjliHRU888D6D0pjw6j?mode=ems_copy_t", students: 120 },
+      { name: "جروب واتساب 14", type: "whatsapp", url: "https://chat.whatsapp.com/JMRWpw7lBDCDYtkznE6rtL", students: 120 },
+      { name: "جروب واتساب 15", type: "whatsapp", url: "https://chat.whatsapp.com/EPzKfGCwfbkGk3Hf6H22cz?mode=ems_copy_t", students: 120 },
+      { name: "جروب واتساب 16", type: "whatsapp", url: "https://chat.whatsapp.com/EckiDx1yASdBKTL8o3cOjp?mode=ems_copy_t", students: 120 },
+      { name: "جروب تليجرام الثالث الإعدادي", type: "telegram", url: "https://t.me/emtiazprep2", students: 220 },
+      { name: "جروب فيسبوك الثالث الإعدادي", type: "facebook", url: "https://www.facebook.com/groups/755914869307502/?ref=share_group_link&sfnsn=scwspwa&mibextid=KtfwRi", students: 450 },
+      { name: "صفحة فيسبوك", type: "facebook", url: "https://www.facebook.com/share/1Ap3ygGjnS/", students: 800 },
+      { name: "قناة تليجرام", type: "telegram", url: "https://t.me/mratefkatameshgrade4", students: 700 },
+      { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3c", students: 500 },
+    ],
+  },
+  الثانوية: {
+    "الصف الأول": [
+      { name: "جروب واتساب 1", type: "whatsapp", url: "https://chat.whatsapp.com/DfeHGRtwVPR1hnnAFs5Mur", students: 120 },
+      { name: "جروب واتساب 2", type: "whatsapp", url: "https://chat.whatsapp.com/Hx8ra040fox06bWXhvC8MK", students: 120 },
+      { name: "جروب واتساب 3", type: "whatsapp", url: "https://chat.whatsapp.com/GQUeh3DRfuY9ixGTyrWgnq", students: 120 },
+      { name: "جروب واتساب 4", type: "whatsapp", url: "https://chat.whatsapp.com/BcLtsxeL1kdEV96fRQDHfx", students: 120 },
+      { name: "جروب واتساب 5", type: "whatsapp", url: "https://chat.whatsapp.com/Fxa2rWlmAAL0CnQZSU6plT", students: 120 },
+      { name: "جروب واتساب 6", type: "whatsapp", url: "https://chat.whatsapp.com/LxEO9i2yhg25M1jWgyNGdZ", students: 120 },
+      { name: "جروب واتساب 7", type: "whatsapp", url: "https://chat.whatsapp.com/GT0dNwCW2vp6xHRmrEbWFf", students: 120 },
+      { name: "جروب واتساب 8", type: "whatsapp", url: "https://chat.whatsapp.com/Dg8ccv6WOETF9n1g3w1Y2R", students: 120 },
+      { name: "جروب واتساب 9", type: "whatsapp", url: "https://chat.whatsapp.com/DKLZFnEM3ZTH8cux1sTVec", students: 120 },
+      { name: "جروب واتساب 10", type: "whatsapp", url: "https://chat.whatsapp.com/DKC1zEJiC1OGBtavC76Tel", students: 120 },
+      { name: "جروب واتساب 11", type: "whatsapp", url: "https://chat.whatsapp.com/EMLSv8pBbnc6hiOETx5sTY", students: 120 },
+      { name: "أولياء الأمور إعدادي واتساب", type: "whatsapp", url: "https://chat.whatsapp.com/JMRWpw7lBDCDYtkznE6rtL", students: 140 },
+      { name: "جروب تليجرام الأول الثانوي", type: "telegram", url: "https://t.me/emtiazprep3", students: 220 },
+      { name: "جروب فيسبوك الأول الثانوي", type: "facebook", url: "https://www.facebook.com/share/91v3wsUUqASjhiYw/?mibextid=A7s", students: 450 },
+      { name: "صفحة فيسبوك", type: "facebook", url: "https://www.facebook.com/share/1Ap3ygGjnS/", students: 800 },
+      { name: "قناة تليجرام", type: "telegram", url: "https://t.me/mratefkatameshgrade4", students: 700 },
+      { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3c", students: 500 },
+    ],
+    "الصف الثاني": [
+      { name: "جروب واتساب 1", type: "whatsapp", url: "https://chat.whatsapp.com/HYoLxwBhzbnKjEBye3ZqtC", students: 120 },
+      { name: "جروب واتساب 2", type: "whatsapp", url: "https://chat.whatsapp.com/GW58ikxLcOu9XVcDRHHaq0", students: 120 },
+      { name: "جروب واتساب 3", type: "whatsapp", url: "https://chat.whatsapp.com/IHx9UoUIylFEjZUFkVD8Zi", students: 120 },
+      { name: "جروب واتساب 4", type: "whatsapp", url: "https://chat.whatsapp.com/DSD7S1qw4lD6lshcCBojVX", students: 120 },
+      { name: "جروب واتساب 5", type: "whatsapp", url: "https://chat.whatsapp.com/FjZqQak0XJy5OfqW5UwI3M", students: 120 },
+      { name: "جروب واتساب 6", type: "whatsapp", url: "https://chat.whatsapp.com/JFisK3QscFD8tlpk4MsBoQ", students: 120 },
+      { name: "جروب واتساب 7", type: "whatsapp", url: "https://chat.whatsapp.com/LGMOECxzw5sKxGK1Qml5Ky", students: 120 },
+      { name: "جروب واتساب 8", type: "whatsapp", url: "https://chat.whatsapp.com/Cl3vJkVM1Bo3u8O87A4kBQ", students: 120 },
+      { name: "جروب واتساب 9", type: "whatsapp", url: "https://chat.whatsapp.com/JUIGIsfR1klIXl9BT5af4q", students: 120 },
+      { name: "جروب واتساب 10", type: "whatsapp", url: "https://chat.whatsapp.com/IZYaSI45nZHHyWXWbTYn7h", students: 120 },
+      { name: "جروب واتساب 11", type: "whatsapp", url: "https://chat.whatsapp.com/HETx42znPjL56WBbofxciN", students: 120 },
+      { name: "جروب واتساب 12", type: "whatsapp", url: "https://chat.whatsapp.com/FIcCC7223rnKDxTyg2tEB2?mode=ems_copy_t", students: 120 },
+      { name: "جروب واتساب 13", type: "whatsapp", url: "https://chat.whatsapp.com/K7Y7W4pYiYQKwoBotGJZwj?mode=ems_copy_t", students: 120 },
+      { name: "أولياء الأمور الثانوي واتساب", type: "whatsapp", url: "https://chat.whatsapp.com/ISSUPfU2Aj95qdNdYhGCnp", students: 140 },
+      { name: "جروب تليجرام الثاني الثانوي", type: "telegram", url: "https://t.me/emtiazsecondary1", students: 220 },
+      { name: "جروب فيسبوك الثاني الثانوي", type: "facebook", url: "https://www.facebook.com/share/1jhRLx6hgVkoigWu/?mibextid=A7sQZp", students: 450 },
+      { name: "صفحة فيسبوك", type: "facebook", url: "https://www.facebook.com/share/1Ap3ygGjnS/", students: 800 },
+      { name: "قناة تليجرام", type: "telegram", url: "https://t.me/mratefkatameshgrade4", students: 700 },
+      { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3c", students: 500 },
+    ],
+    "الصف الثالث": [
+      { name: "جروب واتساب 1", type: "whatsapp", url: "https://chat.whatsapp.com/CburHIGx7gzHjmOKwuKY8S", students: 120 },
+      { name: "جروب واتساب 2", type: "whatsapp", url: "https://chat.whatsapp.com/KKnWvmhfgx51MlgUziXXRG", students: 120 },
+      { name: "جروب واتساب 3", type: "whatsapp", url: "https://chat.whatsapp.com/EfMv6mf9G1PIqK0f1eGK9s", students: 120 },
+      { name: "جروب واتساب 4", type: "whatsapp", url: "https://chat.whatsapp.com/I02fdIyFxb81MYvYILBKsu", students: 120 },
+      { name: "جروب واتساب 5", type: "whatsapp", url: "https://chat.whatsapp.com/Ka0VxJ03PiXBOrH20Oz2YH", students: 120 },
+      { name: "جروب واتساب 6", type: "whatsapp", url: "https://chat.whatsapp.com/Hmnts7iMp090MhrrWrEile", students: 120 },
+      { name: "جروب واتساب 7", type: "whatsapp", url: "https://chat.whatsapp.com/FlDByweBUA40yqq5oGP2oq", students: 120 },
+      { name: "جروب واتساب 8", type: "whatsapp", url: "https://chat.whatsapp.com/LNgrJ01l5sd2SLOCq2uk9a", students: 120 },
+      { name: "جروب واتساب 9", type: "whatsapp", url: "https://chat.whatsapp.com/H1niZqznXPbCBwqOKcJN8I", students: 120 },
+      { name: "جروب واتساب 10", type: "whatsapp", url: "https://chat.whatsapp.com/B5hPWMOLRo765LgJpWQPRN", students: 120 },
+      { name: "جروب واتساب 11", type: "whatsapp", url: "https://chat.whatsapp.com/GqA0zoF585NFZZJJf33jdW", students: 120 },
+      { name: "جروب واتساب 12", type: "whatsapp", url: "https://chat.whatsapp.com/HbcKxLhy1g96ts9NHVAGI7?mode=ems_copy_t", students: 120 },
+      { name: "جروب واتساب 13", type: "whatsapp", url: "https://chat.whatsapp.com/If5mVwNivOV0TxhrAZmVMy", students: 120 },
+      { name: "أولياء الأمور الثانوي واتساب", type: "whatsapp", url: "https://chat.whatsapp.com/ISSUPfU2Aj95qdNdYhGCnp", students: 140 },
+      { name: "جروب تليجرام الثالث الثانوي", type: "telegram", url: "https://t.me/emtiazsecondary2", students: 220 },
+      { name: "جروب فيسبوك الثالث الثانوي", type: "facebook", url: "https://www.facebook.com/share/dZBn1d8N5Cyp5czY/?mibextid=A7sQZp", students: 450 },
+      { name: "صفحة فيسبوك", type: "facebook", url: "https://www.facebook.com/share/1Ap3ygGjnS/", students: 800 },
+      { name: "قناة تليجرام", type: "telegram", url: "https://t.me/mratefkatameshgrade4", students: 700 },
+      { name: "قناة واتساب", type: "whatsapp", url: "https://whatsapp.com/channel/0029Va7ED4F2UPBQfpKblM3c", students: 500 },
+    ],
+  },
 };
-
-const GroupsSection = () => {
-  const [stage, setStage] = useState("");
-  const [grade, setGrade] = useState("");
-
-  const groups = useMemo(() => {
-    if (!stage || !grade) return [];
-    return (groupsByStageAndGrade[stage]?.[grade] ?? []).filter((group) => Boolean(group.url));
-  }, [grade, stage]);
-
-  return (
-    <section id="groups" className="py-20">
-      <div className="container mx-auto px-4">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4">الجروبات</h2>
-          <div className="w-20 h-1 gold-gradient mx-auto rounded-full" />
-        </motion.div>
-
-        {/* Stage tabs */}
-        <div className="flex justify-center gap-3 mb-6 flex-wrap">
-          {stages.map((s) => (
-            <button
-              key={s}
-              onClick={() => { setStage(s); setGrade(""); }}
-              className={`px-5 py-2.5 rounded-lg font-semibold text-sm transition-all ${
-                stage === s ? "navy-gradient text-primary-foreground shadow-md" : "bg-card border border-border text-foreground hover:border-accent/50"
-              }`}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-
-        {stage && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-center gap-2 mb-8 flex-wrap">
-            {gradesByStage[stage].map((g) => (
-              <button
-                key={g}
-                onClick={() => setGrade(g)}
-                className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
-                  grade === g ? "bg-accent text-accent-foreground shadow-md" : "bg-card border border-border text-foreground hover:border-accent/50"
-                }`}
-              >
-                {g}
-              </button>
-            ))}
-          </motion.div>
-        )}
-
-        {grade && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {groups.length > 0 ? (
-              groups.map((g, i) => (
-                <div
-                  key={`${g.name}-${i}`}
-                  className="rounded-xl p-4 border bg-card border-border hover:border-accent/50 transition-all"
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      {g.type === "facebook" && <Facebook className="h-5 w-5 text-blue-500" />}
-                      {g.type === "whatsapp" && <MessageCircle className="h-5 w-5 text-green-500" />}
-                      {g.type === "telegram" && <Send className="h-5 w-5 text-sky-500" />}
-                      <span className="font-bold text-foreground text-sm">{g.name}</span>
-                    </div>
-                    <span className="flex items-center gap-1 text-xs text-green-500"><CheckCircle className="h-3 w-3" />متاح</span>
-                  </div>
-                  <div className="flex items-center gap-1 text-xs text-muted-foreground mb-3">
-                    <Users className="h-3 w-3" />{g.students} طالب
-                  </div>
-                  <a
-                    href={g.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full py-2 rounded-lg text-sm font-bold transition-all gold-gradient text-accent-foreground hover:scale-105 text-center"
-                  >
-                    انضمام
-                  </a>
-                </div>
-              ))
-            ) : (
-              <div className="col-span-full rounded-xl border border-dashed border-border bg-card/50 p-8 text-center text-sm text-muted-foreground">
-                لا توجد روابط متاحة لهذا الصف حاليًا.
-              </div>
-            )}
-          </motion.div>
-        )}
-      </div>
-    </section>
-  );
-};
-
-export default GroupsSection;
