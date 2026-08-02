@@ -1,4 +1,18 @@
-const groupsByStageAndGrade: Record<string, Record<string, Array<{ name: string; type: "whatsapp" | "facebook" | "telegram"; url: string; students: number }>>> = {
+import React, { useState } from "react";
+
+// 1️⃣ كائن البيانات
+export const groupsByStageAndGrade: Record<
+  string,
+  Record<
+    string,
+    Array<{
+      name: string;
+      type: "whatsapp" | "facebook" | "telegram";
+      url: string;
+      students: number;
+    }>
+  >
+> = {
   الروضة: {
     الروضة: [
       { name: "جروب واتساب الروضة 1", type: "whatsapp", url: "https://chat.whatsapp.com/HiMU0v7n0ZWG9guRA4QyWP", students: 120 },
@@ -236,3 +250,96 @@ const groupsByStageAndGrade: Record<string, Record<string, Array<{ name: string;
     ],
   },
 };
+
+// 2️⃣ مكون React الواجهة التفاعلية
+const GroupsSection: React.FC = () => {
+  const stages = Object.keys(groupsByStageAndGrade);
+  const [selectedStage, setSelectedStage] = useState<string>(stages[0]);
+
+  const grades = Object.keys(groupsByStageAndGrade[selectedStage] || {});
+  const [selectedGrade, setSelectedGrade] = useState<string>(grades[0] || "");
+
+  // تحديث الصف المباشر عند تغيير المرحلة
+  const handleStageChange = (stage: string) => {
+    setSelectedStage(stage);
+    const availableGrades = Object.keys(groupsByStageAndGrade[stage] || {});
+    setSelectedGrade(availableGrades[0] || "");
+  };
+
+  const currentGroups =
+    groupsByStageAndGrade[selectedStage]?.[selectedGrade] || [];
+
+  return (
+    <section className="py-12 bg-gray-50 dark:bg-zinc-900 transition-colors">
+      <div className="container mx-auto px-4">
+        <h2 className="text-3xl font-bold text-center mb-8 text-primary">
+          مجموعات وجروبات التواجد
+        </h2>
+
+        {/* أزرار المراحل الدراسية */}
+        <div className="flex flex-wrap justify-center gap-3 mb-6">
+          {stages.map((stage) => (
+            <button
+              key={stage}
+              onClick={() => handleStageChange(stage)}
+              className={`px-6 py-2 rounded-full text-sm font-semibold transition-all ${
+                selectedStage === stage
+                  ? "bg-primary text-white shadow-md scale-105"
+                  : "bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-zinc-700 hover:bg-gray-100"
+              }`}
+            >
+              {stage}
+            </button>
+          ))}
+        </div>
+
+        {/* أزرار الصفوف الدراسية */}
+        {grades.length > 0 && (
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
+            {grades.map((grade) => (
+              <button
+                key={grade}
+                onClick={() => setSelectedGrade(grade)}
+                className={`px-4 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  selectedGrade === grade
+                    ? "bg-secondary text-white font-bold"
+                    : "bg-gray-200 dark:bg-zinc-800 text-gray-600 dark:text-gray-300 hover:bg-gray-300"
+                }`}
+              >
+                {grade}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* عرض الجروبات */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {currentGroups.map((group, index) => (
+            <a
+              key={index}
+              href={group.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-4 bg-white dark:bg-zinc-800 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-zinc-700 flex items-center justify-between group"
+            >
+              <div>
+                <h3 className="font-semibold text-gray-800 dark:text-gray-100 group-hover:text-primary transition-colors">
+                  {group.name}
+                </h3>
+                <span className="text-xs text-gray-500 dark:text-gray-400">
+                  {group.students} طالب
+                </span>
+              </div>
+              <span className="text-xs uppercase px-3 py-1 rounded-md font-bold text-white bg-emerald-600">
+                {group.type}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// 3️⃣ التصدير كـ default ليطابق ملف Index.tsx
+export default GroupsSection;

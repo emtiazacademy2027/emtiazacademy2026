@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import HeroSlider from "@/components/HeroSlider";
 import CoursesSection from "@/components/CoursesSection";
 import ScheduleSection from "@/components/ScheduleSection";
-import GroupsSection from "@/components/GroupsSection";
+import GroupsSection from "@/components/GroupsSection"; // ✅ تم التعديل هنا
 import FeaturesSection from "@/components/FeaturesSection";
 import CountersSection from "@/components/CountersSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
